@@ -1,0 +1,44 @@
+---
+title: "mediacao"
+format: html
+---
+
+```{r}
+#Importanto biblioteca, pacote e banco de dados
+
+library("tidyverse")
+
+source("process.R")
+
+df <- read_csv("assedio_contexto_saude_final.csv")
+```
+
+```{r}
+## Esse chunck vai ser excluído posteriormente, uma vez que utilizaremos outro banco de dados.
+## Como o banco de dados final foi importado, a variável sexo já estava como dummy.
+
+df <- df |> 
+  mutate(
+    sexo_dmy = case_when(
+      sexo == "Feminino" ~ 1, .default = 0
+    )
+  ) 
+  
+```
+
+```{r}
+# Mediação
+
+process(
+  data = df, 
+  y = "depressao", 
+  x = "org_trab", 
+  m = "work_bullying", 
+  cov = c("sexo_dmy", "idade"),
+  total = 1, effsize =1, stand = 1, 
+  model = 4, seed = 123, modelbt = 1,
+  decimals = 0.3
+)
+
+```
+
