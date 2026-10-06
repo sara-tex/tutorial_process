@@ -10,7 +10,7 @@ library("tidyverse")
 
 source("process.R")
 
-df <- read_csv("assedio_contexto_saude_final.csv")
+df <- read_csv("estress.csv")
 ```
 
 ```{r}
